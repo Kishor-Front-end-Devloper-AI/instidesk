@@ -3,156 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstiDesk Pro — Complete Typing &amp; Coding Institute Software</title>
+  <title>InstiDesk Pro — Typing &amp; Coding Institute Software</title>
   <style>
     :root {
-      --sidebar-bg: #0f172a;
-      --sidebar-hover: #1e293b;
-      --sidebar-active: #1d4ed8;
-      --bg: #f1f5f9;
+      --lav-50: #fbfaff;
+      --lav-100: #f3effb;
+      --lav-200: #e6def6;
+      --lav-300: #cfc0ec;
+      --lav-400: #aa95da;
+      --lav-500: #8a6fcb;
+      --lav-600: #7356b5;
+      --lav-700: #5d4394;
+      --ink-900: #211a31;
+      --ink-700: #3e3558;
+      --ink-500: #6e6688;
+      --ink-300: #aaa3bf;
+      --paper: #f7f5fb;
       --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --green: #059669;
-      --green-soft: #d1fae5;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --purple: #7c3aed;
-      --purple-soft: #f3e8ff;
-      --radius: 10px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+      --line: #ebe6f5;
+      --green: #1f8f6c;
+      --green-soft: #e4f5ee;
+      --red: #cc4068;
+      --red-soft: #fbe8ee;
+      --amber: #b9791a;
+      --amber-soft: #fbf1dc;
+      --sidebar: #241a3a;
+      --sidebar-line: #33284d;
+      --radius-lg: 16px;
+      --radius: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 2px rgba(33, 26, 49, 0.05);
+      --shadow: 0 1px 2px rgba(33, 26, 49, 0.04), 0 8px 24px -12px rgba(93, 67, 148, 0.18);
+      --shadow-lg: 0 30px 70px -20px rgba(36, 26, 58, 0.45);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-body: "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink-900);
+      line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* App Shell */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--lav-500);
+      outline-offset: 2px;
     }
 
-    /* Sidebar */
+    /* ---------- App shell ---------- */
+    .app-shell { display: flex; min-height: 100vh; }
+
     .sidebar {
-      width: 245px;
-      background: var(--sidebar-bg);
-      color: #f8fafc;
+      width: 252px;
+      background: var(--sidebar);
+      color: #f5f1ff;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      border-right: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
 
     .sidebar-brand {
-      padding: 18px 16px;
-      border-bottom: 1px solid #1e293b;
+      padding: 26px 22px 22px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      border-bottom: 1px solid var(--sidebar-line);
     }
 
     .logo-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: #2563eb;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #b9a2ea, #7356b5);
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px -6px rgba(138, 111, 203, 0.7);
     }
 
-    .brand-meta {
-      min-width: 0;
-    }
+    .brand-meta { min-width: 0; }
 
     .brand-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 11px;
-      color: #94a3b8;
+      font-size: 12px;
+      color: #a99cc7;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
     .nav-list {
-      padding: 12px 10px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       flex: 1;
     }
 
     .nav-btn {
+      position: relative;
       width: 100%;
       background: transparent;
       border: none;
-      color: #cbd5e1;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
+      color: #bfb3dc;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      transition: background 0.14s ease, color 0.14s ease;
+      gap: 11px;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+
+    .nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 0;
+      border-radius: 0 3px 3px 0;
+      background: #d6c8f7;
+      transform: translateY(-50%);
+      transition: height 0.3s var(--ease-out);
     }
 
     .nav-btn:hover {
-      background: var(--sidebar-hover);
+      background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
+      transform: translateX(2px);
     }
 
     .nav-btn.active {
-      background: var(--sidebar-active);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-btn.active::before { height: 60%; }
+
+    .nav-icon {
+      width: 18px;
+      text-align: center;
+      font-size: 15px;
+      opacity: 0.9;
     }
 
     .sidebar-footer {
-      padding: 14px 16px;
-      border-top: 1px solid #1e293b;
-      font-size: 11.5px;
-      color: #94a3b8;
+      padding: 16px 22px;
+      border-top: 1px solid var(--sidebar-line);
+      font-size: 12px;
+      color: #a99cc7;
     }
 
     .sidebar-footer strong {
-      color: #e2e8f0;
       display: block;
+      color: #e6defa;
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
-    /* Main Content Area */
     .main-wrap {
       flex: 1;
       min-width: 0;
@@ -161,13 +202,15 @@
     }
 
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
       position: sticky;
       top: 0;
@@ -177,202 +220,234 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .page-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-900);
+      transition: opacity 0.2s ease;
     }
 
+    .page-title.swap { opacity: 0; }
+
     .status-pill {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       background: var(--green-soft);
-      color: #065f46;
-      padding: 3px 8px;
+      color: var(--green);
+      padding: 4px 10px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: breathe 2.4s ease-in-out infinite;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .lang-toggle {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
+    /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 13px;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
       white-space: nowrap;
       text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s var(--ease-out), transform 0.15s var(--ease-out);
     }
 
+    .btn:active { transform: scale(0.97); }
+
     .btn-primary {
-      background: var(--primary);
+      background: var(--lav-600);
       color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(115, 86, 181, 0.8);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--lav-700);
+      box-shadow: 0 10px 22px -8px rgba(115, 86, 181, 0.85);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
       background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
+      border-color: var(--line);
+      color: var(--ink-700);
     }
 
     .btn-outline:hover {
-      background: var(--bg);
+      border-color: var(--lav-300);
+      background: var(--lav-50);
+      color: var(--lav-700);
     }
 
     .btn-green {
       background: var(--green);
       color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(31, 143, 108, 0.8);
     }
 
     .btn-green:hover {
-      background: #047857;
+      background: #197a5b;
+      transform: translateY(-1px);
     }
 
     .btn-danger {
       background: var(--red-soft);
       color: var(--red);
-      border-color: #fecaca;
+      border-color: #f4c6d3;
     }
 
-    .btn-danger:hover {
-      background: #fecaca;
-    }
+    .btn-danger:hover { background: #f8d3de; }
 
     .btn-xs {
-      padding: 5px 8px;
-      font-size: 11.5px;
-      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
-    /* Workspace Container */
+    .btn-block { width: 100%; }
+
+    /* ---------- Workspace & views ---------- */
     .workspace {
-      padding: 20px;
-      max-width: 1240px;
+      padding: 28px 32px 48px;
+      max-width: 1280px;
       width: 100%;
     }
 
-    .view-panel {
-      display: none;
-    }
+    .view-panel { display: none; }
 
     .view-panel.active {
       display: block;
+      animation: viewIn 0.45s var(--ease-out) both;
     }
 
-    /* KPI Strip */
+    /* ---------- KPI cards ---------- */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .kpi-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--lav-100);
+      opacity: 0.7;
+      pointer-events: none;
     }
 
     .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-500);
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--lav-100);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
     }
 
     .kpi-val {
-      font-size: 24px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      color: var(--ink-900);
+      position: relative;
+      z-index: 1;
+      font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
     }
 
     .val-green { color: var(--green); }
     .val-red { color: var(--red); }
-    .val-blue { color: var(--primary); }
+    .val-lav { color: var(--lav-600); }
 
-    /* Analytics Strip */
+    /* ---------- Analytics ---------- */
     .analytics-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
+    .bar-row { margin-bottom: 16px; }
+    .bar-row:last-child { margin-bottom: 0; }
 
     .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-700);
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
     }
 
     .bar-track {
       height: 8px;
-      background: #e2e8f0;
+      background: var(--lav-100);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -380,300 +455,361 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--primary);
-      transition: width 0.25s ease;
+      transform-origin: left center;
+      animation: growBar 1s var(--ease-out) both;
     }
 
     .mode-split-box {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .mode-pill {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 13px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
     }
 
-    /* Cards & Toolbar */
+    .mode-pill:hover {
+      border-color: var(--lav-200);
+      transform: translateX(3px);
+    }
+
+    .mode-pill-name { font-weight: 600; font-size: 14px; }
+
+    .mode-pill-sub {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .mode-pill-amount {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- Cards ---------- */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .card-header {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .card-title {
-      font-size: 14.5px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-900);
     }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .card-body { padding: 22px; }
 
     .filters-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
     .input,
     .select {
-      padding: 7px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--ink-900);
       background: var(--surface);
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .input::placeholder { color: var(--ink-300); }
 
     .input:focus,
     .select:focus {
-      border-color: var(--primary);
+      border-color: var(--lav-400);
+      box-shadow: 0 0 0 4px rgba(170, 149, 218, 0.22);
     }
 
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .select { padding-right: 32px; cursor: pointer; }
+
+    .input[type="text"],
+    .input[type="search"] { min-width: 220px; }
+
+    /* ---------- Table ---------- */
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      min-width: 780px;
+      font-size: 13.5px;
+      min-width: 800px;
     }
 
     th {
-      background: #f8fafc;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      background: var(--lav-50);
+      color: var(--ink-500);
+      font-size: 12px;
+      font-weight: 600;
       text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
     }
 
     td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
       vertical-align: middle;
+      transition: background-color 0.2s ease;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tbody tr { animation: rowIn 0.35s var(--ease-out) both; }
 
-    tr:hover td {
-      background: #f8fafc;
-    }
+    tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover td { background: var(--lav-50); }
 
     .student-name-btn {
       background: none;
       border: none;
       padding: 0;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-900);
       cursor: pointer;
       text-align: left;
       display: block;
+      transition: color 0.2s ease;
     }
 
-    .student-name-btn:hover {
-      text-decoration: underline;
-    }
+    .student-name-btn:hover { color: var(--lav-600); }
 
     .student-meta {
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--ink-500);
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
     }
 
-    .badge-paid {
-      background: var(--green-soft);
-      color: #065f46;
-    }
-
-    .badge-pending {
-      background: var(--red-soft);
-      color: #991b1b;
-    }
-
-    .badge-partial {
-      background: var(--amber-soft);
-      color: #92400e;
-    }
-
-    .badge-course {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .badge-paid { background: var(--green-soft); color: var(--green); }
+    .badge-pending { background: var(--red-soft); color: var(--red); }
+    .badge-partial { background: var(--amber-soft); color: var(--amber); }
+    .badge-course { background: var(--lav-100); color: var(--lav-700); }
 
     .action-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
-    /* Form Grid */
-    .form-body {
-      padding: 18px;
+    .amount-paid { color: var(--green); font-weight: 600; }
+    .amount-due { font-weight: 600; }
+
+    .empty-cell {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-500);
     }
+
+    /* ---------- Forms ---------- */
+    .form-body { padding: 22px; }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
     .field label {
       display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink-700);
     }
 
     .field .input,
-    .field .select {
-      width: 100%;
-      padding: 9px 11px;
+    .field .select { width: 100%; }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    /* Attendance Controls */
+    .stack-field { margin-bottom: 14px; }
+
+    /* ---------- Attendance ---------- */
     .att-btn {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: transform 0.15s var(--ease-out), background-color 0.2s ease;
     }
 
-    .att-btn.present {
-      background: var(--green-soft);
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
+    .att-btn:active { transform: scale(0.94); }
 
-    .att-btn.absent {
-      background: var(--red-soft);
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
+    .att-btn.present { background: var(--green-soft); color: var(--green); }
+    .att-btn.present:hover { background: #d2efe3; }
+    .att-btn.absent { background: var(--red-soft); color: var(--red); }
+    .att-btn.absent:hover { background: #f7d6e0; }
 
     .wpm-mini-input {
-      width: 72px;
-      padding: 5px 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
+      width: 80px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
       text-align: center;
+      background: var(--surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Built-in Typing Test Module */
+    .wpm-mini-input:focus {
+      border-color: var(--lav-400);
+      box-shadow: 0 0 0 4px rgba(170, 149, 218, 0.22);
+      outline: none;
+    }
+
+    .wpm-unit {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-left: 6px;
+    }
+
+    /* ---------- Typing test ---------- */
     .typing-metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .t-metric {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 12px;
       text-align: center;
     }
 
     .t-metric strong {
       display: block;
-      font-size: 24px;
-      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--lav-600);
+      font-variant-numeric: tabular-nums;
     }
 
     .t-metric span {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      font-weight: 500;
     }
 
     .passage-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 16px;
-      line-height: 1.75;
-      color: #64748b;
-      margin-bottom: 12px;
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--ink-500);
+      margin-bottom: 16px;
       user-select: none;
     }
 
-    .c-ok { color: #15803d; background: #dcfce7; border-radius: 2px; }
-    .c-err { color: #b91c1c; background: #fee2e2; border-radius: 2px; text-decoration: underline; }
-    .c-cur { background: #dbeafe; color: #1e3a8a; border-bottom: 2px solid var(--primary); border-radius: 2px; }
+    .c-ok { color: var(--green); }
+
+    .c-err {
+      color: var(--red);
+      background: var(--red-soft);
+      border-radius: 3px;
+      text-decoration: underline;
+    }
+
+    .c-cur {
+      background: var(--lav-200);
+      color: var(--ink-900);
+      border-radius: 3px;
+      box-shadow: inset 0 -2px 0 var(--lav-600);
+      animation: caretPulse 1.2s ease-in-out infinite;
+    }
 
     .typing-input-field {
       width: 100%;
-      padding: 12px 14px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
+      padding: 14px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 16px;
+      color: var(--ink-900);
       outline: none;
+      background: var(--surface);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .typing-input-field:focus {
-      border-color: var(--primary);
+      border-color: var(--lav-400);
+      box-shadow: 0 0 0 5px rgba(170, 149, 218, 0.2);
     }
 
-    /* Accounts Grid */
+    .typing-input-field:disabled { background: var(--lav-50); }
+
+    /* ---------- Accounts ---------- */
     .accounts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 20px;
+      align-items: start;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 220px;
+      gap: 10px;
+      max-height: 320px;
       overflow-y: auto;
     }
 
@@ -681,34 +817,54 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 11px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 12.5px;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      animation: rowIn 0.35s var(--ease-out) both;
     }
 
-    /* Modals */
+    .history-row-empty {
+      justify-content: center;
+      color: var(--ink-500);
+    }
+
+    .history-date {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    /* ---------- Modals ---------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(33, 26, 49, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
       z-index: 100;
     }
 
     .modal-backdrop.open {
       display: flex;
+      animation: fadeIn 0.25s ease both;
+    }
+
+    .modal-backdrop.open .modal {
+      animation: popIn 0.4s var(--ease-out) both;
     }
 
     .modal {
       background: var(--surface);
-      border-radius: 14px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
@@ -717,273 +873,423 @@
     }
 
     .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .modal-head h3 {
-      font-size: 16px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
     }
 
     .close-x {
-      background: var(--bg);
+      background: var(--lav-100);
       border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       font-size: 18px;
+      line-height: 1;
       cursor: pointer;
-      color: var(--text);
+      color: var(--ink-700);
+      transition: background-color 0.2s ease, transform 0.25s var(--ease-out);
+    }
+
+    .close-x:hover {
+      background: var(--lav-200);
+      transform: rotate(90deg);
     }
 
     .modal-body {
-      padding: 18px;
+      padding: 22px 24px;
       overflow-y: auto;
     }
 
     .modal-foot {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
-      background: #f8fafc;
+      gap: 10px;
+      background: var(--lav-50);
+      flex-wrap: wrap;
     }
 
-    /* Printable Receipt */
+    .modal-foot-split { justify-content: space-between; }
+
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--ink-700);
+    }
+
+    .student-summary {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: var(--lav-50);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+
+    .student-summary strong { font-size: 15px; }
+
+    .student-summary-sub {
+      font-size: 13px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .wa-text {
+      font-size: 13.5px;
+      color: var(--ink-500);
+      margin-bottom: 10px;
+    }
+
+    .wa-textarea {
+      width: 100%;
+      resize: vertical;
+      line-height: 1.6;
+      min-height: 120px;
+    }
+
+    /* ---------- Printable documents ---------- */
     .receipt-sheet {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
       background: #ffffff;
     }
 
     .receipt-header {
       text-align: center;
-      border-bottom: 1px dashed #94a3b8;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      border-bottom: 1px dashed #c9bfe0;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
     }
 
     .receipt-header h4 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-900);
     }
 
     .receipt-header p {
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 12.5px;
+      color: var(--ink-500);
+      margin-top: 2px;
     }
 
     .receipt-tag {
       display: inline-block;
-      margin-top: 6px;
-      background: #0f172a;
+      margin-top: 8px;
+      background: var(--lav-600);
       color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 4px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 999px;
     }
 
     .receipt-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      padding: 5px 0;
-      border-bottom: 1px dotted #e2e8f0;
+      gap: 12px;
+      font-size: 13.5px;
+      padding: 7px 0;
+      border-bottom: 1px dotted var(--line);
     }
 
     .receipt-total-box {
-      margin-top: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      margin-top: 14px;
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
     }
 
     .receipt-sign {
-      margin-top: 18px;
+      margin-top: 22px;
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+      color: var(--ink-500);
+      padding-top: 16px;
+      border-top: 1px dashed #c9bfe0;
     }
 
-    /* Student ID Card */
     .id-card-box {
-      border: 2px solid #1d4ed8;
-      border-radius: 14px;
+      border: 1px solid var(--lav-200);
+      border-radius: 18px;
       overflow: hidden;
       max-width: 340px;
       margin: 0 auto;
       background: #ffffff;
+      box-shadow: var(--shadow);
     }
 
     .id-card-top {
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      background: linear-gradient(140deg, #3c2a66, #7356b5);
       color: #ffffff;
-      padding: 14px;
+      padding: 18px 16px;
       text-align: center;
     }
 
-    .id-card-top h4 { font-size: 15px; font-weight: 800; }
-    .id-card-top span { font-size: 11px; color: #bfdbfe; }
+    .id-card-top h4 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+    }
 
-    .id-card-body { padding: 16px; text-align: center; }
+    .id-card-top span {
+      font-size: 12px;
+      color: #d9cdf5;
+    }
+
+    .id-card-body {
+      padding: 20px 18px;
+      text-align: center;
+    }
 
     .id-avatar {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      background: #eff6ff;
-      border: 2px solid #1d4ed8;
-      color: #1d4ed8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--lav-100);
+      border: 2px solid var(--lav-400);
+      color: var(--lav-700);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
       font-size: 22px;
-      font-weight: 800;
-      margin: 0 auto 10px;
+      font-weight: 600;
+      margin: 0 auto 12px;
     }
 
     .id-card-details {
       text-align: left;
-      margin-top: 12px;
-      font-size: 12.5px;
+      margin-top: 14px;
+      font-size: 13px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 8px;
+      gap: 7px;
+      background: var(--lav-50);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
     }
 
     .id-card-foot {
-      background: #f1f5f9;
-      padding: 8px 14px;
-      font-size: 11px;
+      background: var(--lav-100);
+      padding: 10px 14px;
+      font-size: 11.5px;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--ink-700);
       font-weight: 600;
     }
 
-    /* Official Course Completion Certificate */
     .cert-sheet {
-      border: 6px double #b45309;
-      border-radius: 10px;
-      padding: 24px 20px;
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 40%, #ffffff 100%);
+      border: 1px solid var(--lav-300);
+      outline: 1px solid var(--lav-200);
+      outline-offset: -10px;
+      border-radius: 6px;
+      padding: 30px 24px;
+      background: linear-gradient(180deg, #faf8ff 0%, #ffffff 45%);
       text-align: center;
     }
 
     .cert-org {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-900);
     }
 
     .cert-loc {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 2px;
+      margin-bottom: 18px;
     }
 
     .cert-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #b45309;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--lav-700);
+      margin-bottom: 10px;
+    }
+
+    .cert-intro {
+      font-size: 13px;
+      color: var(--ink-500);
     }
 
     .cert-student {
-      font-size: 23px;
-      font-weight: 800;
-      color: #1d4ed8;
-      margin: 10px 0 6px;
-      border-bottom: 1.5px solid #cbd5e1;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink-900);
+      margin: 10px 0 8px;
+      border-bottom: 1px solid var(--lav-300);
       display: inline-block;
-      padding: 0 18px 4px;
+      padding: 0 20px 6px;
     }
 
     .cert-body {
-      font-size: 13px;
-      color: #334155;
-      max-width: 420px;
-      margin: 8px auto 16px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      color: var(--ink-700);
+      max-width: 430px;
+      margin: 10px auto 20px;
+      line-height: 1.7;
     }
 
     .cert-meta-row {
       display: flex;
       justify-content: space-around;
-      font-size: 12px;
-      font-weight: 700;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--lav-50);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 22px;
     }
 
     .cert-footer {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-500);
+      padding-top: 16px;
+      border-top: 1px dashed #c9bfe0;
     }
 
-    /* Toast */
+    /* ---------- Toast ---------- */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
+      transform: translate(-50%, 24px) scale(0.98);
+      background: var(--ink-900);
       color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
       box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
       z-index: 150;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate(-50%, 0) scale(1);
     }
 
-    /* Mobile / Narrow Layout */
-    @media (max-width: 860px) {
-      .app-shell { flex-direction: column; }
-      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #1e293b; }
-      .nav-list { flex-direction: row; overflow-x: auto; padding: 8px 10px; }
-      .nav-btn { width: auto; white-space: nowrap; padding: 8px 12px; font-size: 12.5px; }
-      .sidebar-footer { display: none; }
-      .workspace { padding: 14px; }
-      .analytics-grid, .accounts-grid { grid-template-columns: 1fr; }
+    /* ---------- Keyframes ---------- */
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes caretPulse {
+      0%, 100% { background: var(--lav-200); }
+      50% { background: #d6c8f7; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
       .typing-metrics { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 900px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+      .sidebar-brand { padding: 16px 18px; }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px 12px;
+        scrollbar-width: none;
+      }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+      .nav-btn::before { display: none; }
+      .sidebar-footer { display: none; }
+      .topbar { padding: 14px 18px; position: static; }
+      .workspace { padding: 20px 18px 40px; }
+      .analytics-grid,
+      .accounts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .typing-metrics { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 20px; }
+      .input[type="text"],
+      .input[type="search"] { min-width: 0; width: 100%; }
+      .filters-row { width: 100%; }
+      .filters-row .input,
+      .filters-row .select { flex: 1 1 100%; }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- Print ---------- */
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -1011,16 +1317,16 @@
       </div>
 
       <nav class="nav-list" id="navList">
-        <button type="button" class="nav-btn active" data-view="dashboard" id="navDash">📊 Students &amp; Fees</button>
-        <button type="button" class="nav-btn" data-view="admission" id="navAdm">➕ New Admission</button>
-        <button type="button" class="nav-btn" data-view="typing" id="navTyp">⌨️ Live Typing Test</button>
-        <button type="button" class="nav-btn" data-view="attendance" id="navAtt">✅ Attendance &amp; WPM</button>
-        <button type="button" class="nav-btn" data-view="accounts" id="navAcc">💳 Accounts &amp; Profit</button>
-        <button type="button" class="nav-btn" data-view="settings" id="navSet">⚙️ Institute Settings</button>
+        <button type="button" class="nav-btn active" data-view="dashboard"><span class="nav-icon">📊</span>Students &amp; Fees</button>
+        <button type="button" class="nav-btn" data-view="admission"><span class="nav-icon">➕</span>New Admission</button>
+        <button type="button" class="nav-btn" data-view="typing"><span class="nav-icon">⌨️</span>Live Typing Test</button>
+        <button type="button" class="nav-btn" data-view="attendance"><span class="nav-icon">✅</span>Attendance &amp; WPM</button>
+        <button type="button" class="nav-btn" data-view="accounts"><span class="nav-icon">💳</span>Accounts &amp; Profit</button>
+        <button type="button" class="nav-btn" data-view="settings"><span class="nav-icon">⚙️</span>Institute Settings</button>
       </nav>
 
       <div class="sidebar-footer">
-        <strong>InstiDesk Pro v2.0 (Offline)</strong>
+        <strong>InstiDesk Pro</strong>
         <span id="sidePhone">+91 98765 43210</span>
       </div>
     </aside>
@@ -1030,13 +1336,9 @@
       <header class="topbar">
         <div class="topbar-left">
           <h1 class="page-title" id="topPageTitle">Students &amp; Fee Ledger</h1>
-          <span class="status-pill">● Local DB Active</span>
+          <span class="status-pill">Saved on this device</span>
         </div>
         <div class="topbar-right">
-          <div class="lang-toggle" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" id="langEnBtn">English</button>
-            <button type="button" class="lang-btn" id="langTeBtn">తెలుగు</button>
-          </div>
           <button type="button" class="btn btn-outline" id="exportCsvBtn">⬇ Export CSV</button>
           <button type="button" class="btn btn-primary" id="quickAddBtn">+ New Student</button>
         </div>
@@ -1047,57 +1349,59 @@
         <section class="view-panel active" id="view-dashboard">
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label"><span data-i18n="kpiStudents">Active Students</span><span>👥</span></div>
+              <div class="kpi-label"><span>Active Students</span><span class="kpi-icon">👥</span></div>
               <div class="kpi-val" id="kpiTotalStudents">0</div>
               <div class="kpi-sub" id="kpiCodingCount">0 in Coding &amp; AI Batch</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span data-i18n="kpiCollected">Total Collected</span><span>💰</span></div>
+              <div class="kpi-label"><span>Total Collected</span><span class="kpi-icon">💰</span></div>
               <div class="kpi-val val-green" id="kpiCollected">₹0</div>
-              <div class="kpi-sub" data-i18n="kpiCollectedSub">Cash &amp; UPI received</div>
+              <div class="kpi-sub">Cash &amp; UPI received</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span data-i18n="kpiPending">Pending Dues</span><span>⏳</span></div>
+              <div class="kpi-label"><span>Pending Dues</span><span class="kpi-icon">⏳</span></div>
               <div class="kpi-val val-red" id="kpiPending">₹0</div>
               <div class="kpi-sub" id="kpiPendingCount">0 students with balance</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span data-i18n="kpiPartner">Coding Batch Owner Share</span><span>🤝</span></div>
-              <div class="kpi-val val-blue" id="kpiOwnerProfit">₹0</div>
+              <div class="kpi-label"><span>Coding Batch Owner Share</span><span class="kpi-icon">🤝</span></div>
+              <div class="kpi-val val-lav" id="kpiOwnerProfit">₹0</div>
               <div class="kpi-sub" id="kpiSplitDesc">Owner 50% • Trainer 50%</div>
             </div>
           </div>
 
-          <!-- Visual Revenue Analytics Strip -->
           <div class="analytics-grid">
             <div class="card" style="margin-bottom: 0;">
               <div class="card-header">
-                <div class="card-title" data-i18n="chartCourseTitle">Course-wise Fee Collection</div>
+                <div class="card-title">Course-wise Fee Collection</div>
               </div>
-              <div class="form-body" id="courseBarsContainer"></div>
+              <div class="card-body" id="courseBarsContainer"></div>
             </div>
 
             <div class="card" style="margin-bottom: 0;">
               <div class="card-header">
-                <div class="card-title" data-i18n="chartModeTitle">Cash vs UPI Breakdown</div>
+                <div class="card-title">Cash vs UPI Breakdown</div>
               </div>
-              <div class="form-body mode-split-box" id="modeSplitContainer"></div>
+              <div class="card-body mode-split-box" id="modeSplitContainer"></div>
             </div>
           </div>
 
-          <div class="card" style="margin-top: 16px;">
+          <div class="card" style="margin-top: 20px;">
             <div class="card-header">
-              <div class="card-title" data-i18n="ledgerTitle">Student Fee Register (Click name to Edit / View History)</div>
+              <div>
+                <div class="card-title">Student Fee Register</div>
+                <div class="card-sub">Click a name to edit the profile or view payment history</div>
+              </div>
               <div class="filters-row">
-                <input type="text" id="searchInput" class="input" placeholder="Search name, phone, roll..." />
-                <select id="courseFilter" class="select">
+                <input type="search" id="searchInput" class="input" placeholder="Search name, phone, roll no." />
+                <select id="courseFilter" class="select" aria-label="Filter by course">
                   <option value="all">All Courses</option>
                   <option value="Web Dev + AI">Web Dev + AI</option>
                   <option value="Python Basics">Python Basics</option>
                   <option value="English Typing">English Typing</option>
                   <option value="DCA & MS Office">DCA &amp; MS Office</option>
                 </select>
-                <select id="statusFilter" class="select">
+                <select id="statusFilter" class="select" aria-label="Filter by status">
                   <option value="all">All Status</option>
                   <option value="paid">Paid</option>
                   <option value="pending">Pending Due</option>
@@ -1109,13 +1413,13 @@
               <table>
                 <thead>
                   <tr>
-                    <th data-i18n="thStudent">Student / Roll No</th>
-                    <th data-i18n="thCourse">Course &amp; Batch</th>
-                    <th data-i18n="thTotal">Total Fee</th>
-                    <th data-i18n="thPaid">Paid</th>
-                    <th data-i18n="thDue">Pending</th>
-                    <th data-i18n="thStatus">Status</th>
-                    <th data-i18n="thActions">Actions</th>
+                    <th>Student / Roll No</th>
+                    <th>Course &amp; Batch</th>
+                    <th>Total Fee</th>
+                    <th>Paid</th>
+                    <th>Pending</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="studentTableBody"></tbody>
@@ -1128,29 +1432,32 @@
         <section class="view-panel" id="view-admission">
           <div class="card">
             <div class="card-header">
-              <div class="card-title" data-i18n="admTitle">New Student Admission Form</div>
+              <div>
+                <div class="card-title">New Student Admission</div>
+                <div class="card-sub">Fill in the details. A receipt is generated on save.</div>
+              </div>
             </div>
             <form class="form-body" id="admissionForm">
               <div class="form-grid">
                 <div class="field">
-                  <label for="fName" data-i18n="lblName">Student Full Name *</label>
+                  <label for="fName">Student full name *</label>
                   <input type="text" id="fName" class="input" placeholder="e.g., Ramesh Naidu" required />
                 </div>
                 <div class="field">
-                  <label for="fPhone" data-i18n="lblPhone">WhatsApp / Mobile Number *</label>
-                  <input type="tel" id="fPhone" class="input" placeholder="10-digit number (e.g., 9876543210)" required />
+                  <label for="fPhone">WhatsApp / mobile number *</label>
+                  <input type="tel" id="fPhone" class="input" placeholder="10-digit number, e.g., 9876543210" required />
                 </div>
                 <div class="field">
-                  <label for="fCourse" data-i18n="lblCourse">Course *</label>
+                  <label for="fCourse">Course *</label>
                   <select id="fCourse" class="select">
                     <option value="Web Dev + AI">Web Dev + AI (30 Days — ₹2,000)</option>
                     <option value="Python Basics">Python Basics (30 Days — ₹2,000)</option>
-                    <option value="English Typing">English Typing (Lower/Higher — ₹1,200)</option>
+                    <option value="English Typing">English Typing (Lower / Higher — ₹1,200)</option>
                     <option value="DCA & MS Office">DCA &amp; MS Office (₹2,500)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="fBatch" data-i18n="lblBatch">Batch Timing</label>
+                  <label for="fBatch">Batch timing</label>
                   <select id="fBatch" class="select">
                     <option value="Evening 6:30 PM">Evening 6:30 PM – 7:30 PM</option>
                     <option value="Morning 7:30 AM">Morning 7:30 AM – 8:30 AM</option>
@@ -1159,51 +1466,51 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="fTotalFee" data-i18n="lblTotalFee">Total Course Fee (₹) *</label>
+                  <label for="fTotalFee">Total course fee (₹) *</label>
                   <input type="number" id="fTotalFee" class="input" value="2000" min="0" required />
                 </div>
                 <div class="field">
-                  <label for="fPaidNow" data-i18n="lblPaidNow">Amount Paid Today (₹) *</label>
+                  <label for="fPaidNow">Amount paid today (₹) *</label>
                   <input type="number" id="fPaidNow" class="input" value="1000" min="0" required />
                 </div>
                 <div class="field">
-                  <label for="fMode" data-i18n="lblMode">Payment Mode</label>
+                  <label for="fMode">Payment mode</label>
                   <select id="fMode" class="select">
                     <option value="PhonePe / UPI">PhonePe / UPI</option>
                     <option value="Cash">Cash</option>
                   </select>
                 </div>
               </div>
-              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="submit" class="btn btn-primary" data-i18n="btnSaveAdm">Save Admission &amp; Generate Receipt</button>
-                <button type="button" class="btn btn-outline" id="cancelAdmBtn" data-i18n="btnCancel">Cancel</button>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save admission &amp; generate receipt</button>
+                <button type="button" class="btn btn-outline" id="cancelAdmBtn">Cancel</button>
               </div>
             </form>
           </div>
         </section>
 
-        <!-- VIEW 3: INTEGRATED LIVE TYPING SPEED TEST -->
+        <!-- VIEW 3: LIVE TYPING SPEED TEST -->
         <section class="view-panel" id="view-typing">
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title" data-i18n="typTitle">Live Student Typing Speed Test (Auto-Saves to Profile)</div>
-                <div style="font-size: 12px; color: var(--text-muted);">Select a student, take the test, and save their official WPM directly to their record.</div>
+                <div class="card-title">Live Typing Speed Test</div>
+                <div class="card-sub">Select a student, run the test, and save their WPM to the profile.</div>
               </div>
               <div class="filters-row">
-                <select id="typingStudentSelect" class="select" aria-label="Select Student"></select>
-                <select id="typingDurationSelect" class="select" aria-label="Test Duration">
-                  <option value="30">30 Seconds</option>
-                  <option value="60">60 Seconds</option>
+                <select id="typingStudentSelect" class="select" aria-label="Select student"></select>
+                <select id="typingDurationSelect" class="select" aria-label="Test duration">
+                  <option value="30">30 seconds</option>
+                  <option value="60">60 seconds</option>
                 </select>
-                <button type="button" class="btn btn-outline" id="nextPassageBtn">Next Passage ↻</button>
+                <button type="button" class="btn btn-outline" id="nextPassageBtn">Next passage</button>
               </div>
             </div>
-            <div class="form-body">
+            <div class="card-body">
               <div class="typing-metrics">
-                <div class="t-metric"><strong id="tWpm">0</strong><span>WPM Speed</span></div>
+                <div class="t-metric"><strong id="tWpm">0</strong><span>WPM speed</span></div>
                 <div class="t-metric"><strong id="tAcc">100%</strong><span>Accuracy</span></div>
-                <div class="t-metric"><strong id="tTime">30s</strong><span>Time Left</span></div>
+                <div class="t-metric"><strong id="tTime">30s</strong><span>Time left</span></div>
                 <div class="t-metric"><strong id="tErr">0</strong><span>Mistakes</span></div>
               </div>
 
@@ -1213,40 +1520,40 @@
                 type="text"
                 id="tInput"
                 class="typing-input-field"
-                placeholder="Start typing the passage above to begin countdown..."
+                placeholder="Start typing the passage above to begin the countdown…"
                 autocomplete="off"
                 autocorrect="off"
                 autocapitalize="off"
                 spellcheck="false"
               />
 
-              <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <button type="button" class="btn btn-outline" id="resetTypBtn">Reset Test</button>
-                <button type="button" class="btn btn-green" id="saveWpmBtn">💾 Save WPM to Selected Student</button>
+              <div class="form-actions" style="margin-top: 16px; justify-content: space-between;">
+                <button type="button" class="btn btn-outline" id="resetTypBtn">Reset test</button>
+                <button type="button" class="btn btn-green" id="saveWpmBtn">Save WPM to selected student</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 4: ATTENDANCE & TYPING WPM LOG -->
+        <!-- VIEW 4: ATTENDANCE & WPM -->
         <section class="view-panel" id="view-attendance">
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title" data-i18n="attTitle">Daily Attendance &amp; Typing Speed (WPM) Log</div>
-                <div style="font-size: 12px; color: var(--text-muted);" id="attDateLabel">Today's Register</div>
+                <div class="card-title">Daily Attendance &amp; Typing Speed</div>
+                <div class="card-sub" id="attDateLabel">Today's register</div>
               </div>
-              <button type="button" class="btn btn-green" id="markAllPresentBtn" data-i18n="btnMarkAll">Mark All Present</button>
+              <button type="button" class="btn btn-green" id="markAllPresentBtn">Mark all present</button>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th data-i18n="thStudent">Student / Roll No</th>
-                    <th data-i18n="thCourse">Course &amp; Batch</th>
-                    <th data-i18n="thAttToday">Today's Status</th>
-                    <th data-i18n="thWpm">Latest Speed (WPM)</th>
-                    <th data-i18n="thDays">Total Present Days</th>
+                    <th>Student / Roll No</th>
+                    <th>Course &amp; Batch</th>
+                    <th>Today's status</th>
+                    <th>Latest speed (WPM)</th>
+                    <th>Total present days</th>
                   </tr>
                 </thead>
                 <tbody id="attendanceTableBody"></tbody>
@@ -1255,91 +1562,94 @@
           </div>
         </section>
 
-        <!-- VIEW 5: ACCOUNTS, EXPENSES & PARTNER PAYOUTS -->
+        <!-- VIEW 5: ACCOUNTS -->
         <section class="view-panel" id="view-accounts">
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label"><span>Gross Fee Income</span><span>📈</span></div>
+              <div class="kpi-label"><span>Gross fee income</span><span class="kpi-icon">📈</span></div>
               <div class="kpi-val val-green" id="accGross">₹0</div>
               <div class="kpi-sub">All courses combined</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span>Trainer Share (Coding)</span><span>👨‍💻</span></div>
-              <div class="kpi-val val-blue" id="accTrainer">₹0</div>
+              <div class="kpi-label"><span>Trainer share (coding)</span><span class="kpi-icon">👨‍💻</span></div>
+              <div class="kpi-val val-lav" id="accTrainer">₹0</div>
               <div class="kpi-sub" id="accTrainerSub">Coding batch payout</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span>Shop Expenses</span><span>🧾</span></div>
+              <div class="kpi-label"><span>Shop expenses</span><span class="kpi-icon">🧾</span></div>
               <div class="kpi-val val-red" id="accExpenses">₹0</div>
-              <div class="kpi-sub">Rent, power, internet, etc.</div>
+              <div class="kpi-sub">Rent, power, internet and more</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label"><span>Net Shop Profit</span><span>🏦</span></div>
+              <div class="kpi-label"><span>Net shop profit</span><span class="kpi-icon">🏦</span></div>
               <div class="kpi-val val-green" id="accNetProfit">₹0</div>
-              <div class="kpi-sub">Income − Trainer − Expenses</div>
+              <div class="kpi-sub">Income − trainer − expenses</div>
             </div>
           </div>
 
           <div class="accounts-grid">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Add Shop Expense</div>
+                <div class="card-title">Add shop expense</div>
               </div>
               <form class="form-body" id="expenseForm">
-                <div class="field" style="margin-bottom: 12px;">
-                  <label for="expTitle">Expense Description *</label>
-                  <input type="text" id="expTitle" class="input" placeholder="e.g., Electricity Bill / Wi-Fi / Paper" required />
+                <div class="field stack-field">
+                  <label for="expTitle">Expense description *</label>
+                  <input type="text" id="expTitle" class="input" placeholder="e.g., Electricity bill, Wi-Fi, paper" required />
                 </div>
-                <div class="field" style="margin-bottom: 14px;">
+                <div class="field stack-field">
                   <label for="expAmt">Amount (₹) *</label>
                   <input type="number" id="expAmt" class="input" min="1" placeholder="e.g., 850" required />
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">+ Record Expense</button>
+                <button type="submit" class="btn btn-primary btn-block">Record expense</button>
               </form>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Recent Expenses Log</div>
+                <div class="card-title">Recent expenses</div>
               </div>
-              <div class="form-body">
+              <div class="card-body">
                 <div class="history-list" id="expenseList"></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 6: INSTITUTE SETTINGS -->
+        <!-- VIEW 6: SETTINGS -->
         <section class="view-panel" id="view-settings">
           <div class="card">
             <div class="card-header">
-              <div class="card-title" data-i18n="setTitle">Institute Branding &amp; Partner Split Settings</div>
+              <div>
+                <div class="card-title">Institute Settings</div>
+                <div class="card-sub">Branding shown on receipts, ID cards and certificates, and the owner payout split.</div>
+              </div>
             </div>
             <form class="form-body" id="settingsForm">
               <div class="form-grid">
                 <div class="field">
-                  <label for="sInstName">Institute Name (Shown on Receipts, IDs &amp; Certificates)</label>
+                  <label for="sInstName">Institute name</label>
                   <input type="text" id="sInstName" class="input" required />
                 </div>
                 <div class="field">
-                  <label for="sInstLoc">Town / Address</label>
+                  <label for="sInstLoc">Town / address</label>
                   <input type="text" id="sInstLoc" class="input" required />
                 </div>
                 <div class="field">
-                  <label for="sInstPhone">Owner Mobile / WhatsApp</label>
+                  <label for="sInstPhone">Owner mobile / WhatsApp</label>
                   <input type="text" id="sInstPhone" class="input" required />
                 </div>
                 <div class="field">
-                  <label for="sOwnerSplit">Coding Batch Owner Share (%)</label>
+                  <label for="sOwnerSplit">Coding batch owner share</label>
                   <select id="sOwnerSplit" class="select">
-                    <option value="50">50% Owner / 50% Trainer</option>
-                    <option value="40">40% Owner / 60% Trainer</option>
+                    <option value="50">50% owner / 50% trainer</option>
+                    <option value="40">40% owner / 60% trainer</option>
                   </select>
                 </div>
               </div>
-              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-                <button type="submit" class="btn btn-primary" data-i18n="btnSaveSet">Save Settings</button>
-                <button type="button" class="btn btn-danger" id="resetDemoBtn">Reset Sample Data</button>
+              <div class="form-actions" style="justify-content: space-between;">
+                <button type="submit" class="btn btn-primary">Save settings</button>
+                <button type="button" class="btn btn-danger" id="resetDemoBtn">Reset sample data</button>
               </div>
             </form>
           </div>
@@ -1350,23 +1660,23 @@
 
   <!-- MODAL: RECORD FEE PAYMENT -->
   <div class="modal-backdrop" id="payModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
       <div class="modal-head">
-        <h3 data-i18n="modalPayTitle">Record Fee Payment</h3>
-        <button type="button" class="close-x" data-close="payModal">×</button>
+        <h3 id="payModalTitle">Record fee payment</h3>
+        <button type="button" class="close-x" data-close="payModal" aria-label="Close">×</button>
       </div>
       <form id="payForm">
         <div class="modal-body">
-          <div style="margin-bottom: 12px; font-size: 13.5px;">
+          <div class="student-summary">
             <strong id="payStudentName">Student</strong>
-            <div style="color: var(--text-muted); font-size: 12px;" id="payStudentSummary">Pending: ₹0</div>
+            <div class="student-summary-sub" id="payStudentSummary">Pending: ₹0</div>
           </div>
-          <div class="field" style="margin-bottom: 12px;">
-            <label for="payAmount">Amount Paying Now (₹)</label>
+          <div class="field stack-field">
+            <label for="payAmount">Amount paying now (₹)</label>
             <input type="number" id="payAmount" class="input" min="1" required />
           </div>
           <div class="field">
-            <label for="payMode">Payment Mode</label>
+            <label for="payMode">Payment mode</label>
             <select id="payMode" class="select">
               <option value="PhonePe / UPI">PhonePe / UPI</option>
               <option value="Cash">Cash</option>
@@ -1375,28 +1685,28 @@
         </div>
         <div class="modal-foot">
           <button type="button" class="btn btn-outline" data-close="payModal">Cancel</button>
-          <button type="submit" class="btn btn-green">Save &amp; Print Receipt</button>
+          <button type="submit" class="btn btn-green">Save &amp; print receipt</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: STUDENT PROFILE, EDIT & PAYMENT HISTORY -->
+  <!-- MODAL: STUDENT PROFILE & PAYMENT HISTORY -->
   <div class="modal-backdrop" id="profileModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profModalTitle">
       <div class="modal-head">
-        <h3 id="profModalTitle">Student Profile &amp; History</h3>
-        <button type="button" class="close-x" data-close="profileModal">×</button>
+        <h3 id="profModalTitle">Student profile</h3>
+        <button type="button" class="close-x" data-close="profileModal" aria-label="Close">×</button>
       </div>
       <form id="editStudentForm">
         <div class="modal-body">
-          <div class="form-grid" style="margin-bottom: 14px;">
+          <div class="form-grid" style="margin-bottom: 20px;">
             <div class="field">
-              <label for="eName">Student Name</label>
+              <label for="eName">Student name</label>
               <input type="text" id="eName" class="input" required />
             </div>
             <div class="field">
-              <label for="ePhone">Mobile Number</label>
+              <label for="ePhone">Mobile number</label>
               <input type="tel" id="ePhone" class="input" required />
             </div>
             <div class="field">
@@ -1413,7 +1723,7 @@
               <input type="text" id="eBatch" class="input" required />
             </div>
             <div class="field">
-              <label for="eTotalFee">Total Fee (₹)</label>
+              <label for="eTotalFee">Total fee (₹)</label>
               <input type="number" id="eTotalFee" class="input" min="0" required />
             </div>
             <div class="field">
@@ -1422,14 +1732,14 @@
             </div>
           </div>
 
-          <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: var(--text);">Installment Payment History</div>
+          <div class="modal-section-title">Payment history</div>
           <div class="history-list" id="profHistoryList"></div>
         </div>
-        <div class="modal-foot" style="justify-content: space-between;">
-          <button type="button" class="btn btn-danger" id="deleteStudentBtn">Delete Student</button>
-          <div style="display: flex; gap: 8px;">
+        <div class="modal-foot modal-foot-split">
+          <button type="button" class="btn btn-danger" id="deleteStudentBtn">Delete student</button>
+          <div class="form-actions">
             <button type="button" class="btn btn-outline" data-close="profileModal">Close</button>
-            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
           </div>
         </div>
       </form>
@@ -1438,38 +1748,38 @@
 
   <!-- MODAL: PRINTABLE RECEIPT / ID CARD / CERTIFICATE -->
   <div class="modal-backdrop" id="printModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
       <div class="modal-head">
-        <h3 id="printModalTitle">Official Document</h3>
-        <button type="button" class="close-x" data-close="printModal">×</button>
+        <h3 id="printModalTitle">Official document</h3>
+        <button type="button" class="close-x" data-close="printModal" aria-label="Close">×</button>
       </div>
       <div class="modal-body" id="printArea"></div>
       <div class="modal-foot">
         <button type="button" class="btn btn-outline" data-close="printModal">Close</button>
-        <button type="button" class="btn btn-primary" id="doPrintBtn">🖨 Print / Save PDF</button>
+        <button type="button" class="btn btn-primary" id="doPrintBtn">Print / save as PDF</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: WHATSAPP REMINDER -->
   <div class="modal-backdrop" id="waModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
       <div class="modal-head">
-        <h3>WhatsApp Fee Reminder</h3>
-        <button type="button" class="close-x" data-close="waModal">×</button>
+        <h3 id="waModalTitle">WhatsApp fee reminder</h3>
+        <button type="button" class="close-x" data-close="waModal" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px;">Ready-to-send message for <strong id="waTargetName">Student</strong>:</p>
-        <textarea id="waMsgBox" class="input" rows="5" style="width: 100%; resize: vertical; line-height: 1.5;"></textarea>
+        <p class="wa-text">Ready-to-send message for <strong id="waTargetName">Student</strong>:</p>
+        <textarea id="waMsgBox" class="input wa-textarea"></textarea>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-outline" id="copyWaBtn">📋 Copy Message</button>
+        <button type="button" class="btn btn-outline" id="copyWaBtn">Copy message</button>
         <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-green" id="openWaLink">Open WhatsApp ↗</a>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const STORAGE_STUDENTS = 'instidesk_students_v2';
@@ -1585,122 +1895,33 @@
       'DCA & MS Office': 2500
     };
 
+    const COURSE_COLORS = {
+      'Web Dev + AI': '#7356b5',
+      'Python Basics': '#aa95da',
+      'English Typing': '#1f8f6c',
+      'DCA & MS Office': '#b9791a'
+    };
+
     const TYPING_PASSAGES = [
       'Consistent daily typing practice builds both speed and accuracy for office and competitive exams. Keep your wrists relaxed, eyes on the screen, and strike each key with steady rhythm.',
       'Modern web development combines clean HTML structure, responsive CSS styling, and interactive JavaScript logic so students can build real business software right from their town.',
       'Artificial intelligence tools help developers write code faster, but strong fundamentals are still required to debug errors, manage data safely, and deliver reliable applications.'
     ];
 
-    const I18N = {
-      en: {
-        navDash: '📊 Students & Fees',
-        navAdm: '➕ New Admission',
-        navTyp: '⌨️ Live Typing Test',
-        navAtt: '✅ Attendance & WPM',
-        navAcc: '💳 Accounts & Profit',
-        navSet: '⚙️ Institute Settings',
-        titleDash: 'Students & Fee Ledger',
-        titleAdm: 'New Student Admission',
-        titleTyp: 'Live Student Typing Test',
-        titleAtt: 'Attendance & Typing Speed',
-        titleAcc: 'Accounts, Expenses & Net Profit',
-        titleSet: 'Institute Settings',
-        kpiStudents: 'Active Students',
-        kpiCollected: 'Total Collected',
-        kpiCollectedSub: 'Cash & UPI received',
-        kpiPending: 'Pending Dues',
-        kpiPartner: 'Coding Batch Owner Share',
-        chartCourseTitle: 'Course-wise Fee Collection',
-        chartModeTitle: 'Cash vs UPI Breakdown',
-        ledgerTitle: 'Student Fee Register (Click name to Edit / View History)',
-        thStudent: 'Student / Roll No',
-        thCourse: 'Course & Batch',
-        thTotal: 'Total Fee',
-        thPaid: 'Paid',
-        thDue: 'Pending',
-        thStatus: 'Status',
-        thActions: 'Actions',
-        admTitle: 'New Student Admission Form',
-        lblName: 'Student Full Name *',
-        lblPhone: 'WhatsApp / Mobile Number *',
-        lblCourse: 'Course *',
-        lblBatch: 'Batch Timing',
-        lblTotalFee: 'Total Course Fee (₹) *',
-        lblPaidNow: 'Amount Paid Today (₹) *',
-        lblMode: 'Payment Mode',
-        btnSaveAdm: 'Save Admission & Generate Receipt',
-        btnCancel: 'Cancel',
-        typTitle: 'Live Student Typing Speed Test (Auto-Saves to Profile)',
-        attTitle: 'Daily Attendance & Typing Speed (WPM) Log',
-        btnMarkAll: 'Mark All Present',
-        thAttToday: "Today's Status",
-        thWpm: 'Latest Speed (WPM)',
-        thDays: 'Total Present Days',
-        setTitle: 'Institute Branding & Partner Split Settings',
-        btnSaveSet: 'Save Settings',
-        modalPayTitle: 'Record Fee Payment',
-        paid: 'Paid',
-        pending: 'Pending',
-        partial: 'Partial'
-      },
-      te: {
-        navDash: '📊 విద్యార్థులు & ఫీజులు',
-        navAdm: '➕ కొత్త అడ్మిషన్',
-        navTyp: '⌨️ లైవ్ టైపింగ్ టెస్ట్',
-        navAtt: '✅ హాజరు & టైపింగ్ స్పీడ్',
-        navAcc: '💳 ఖాతాలు & లాభం',
-        navSet: '⚙️ ఇన్‌స్టిట్యూట్ సెట్టింగ్స్',
-        titleDash: 'విద్యార్థుల ఫీజు రిజిస్టర్',
-        titleAdm: 'కొత్త విద్యార్థి అడ్మిషన్',
-        titleTyp: 'లైవ్ టైపింగ్ స్పీడ్ టెస్ట్',
-        titleAtt: 'రోజువారీ హాజరు & టైపింగ్ స్పీడ్',
-        titleAcc: 'ఆదాయం, ఖర్చులు & నికర లాభం',
-        titleSet: 'ఇన్‌స్టిట్యూట్ సెట్టింగ్స్',
-        kpiStudents: 'మొత్తం విద్యార్థులు',
-        kpiCollected: 'వసూలైన ఫీజు',
-        kpiCollectedSub: 'నగదు & UPI మొత్తం',
-        kpiPending: 'బాకీ ఉన్న ఫీజు',
-        kpiPartner: 'కోడింగ్ బ్యాచ్ యజమాని వాటా',
-        chartCourseTitle: 'కోర్సు వారీగా ఫీజు వసూలు',
-        chartModeTitle: 'నగదు vs UPI వివరాలు',
-        ledgerTitle: 'విద్యార్థుల ఫీజుల వివరాలు (పేరుపై క్లిక్ చేసి ఎడిట్ చేయండి)',
-        thStudent: 'విద్యార్థి / రోల్ నం.',
-        thCourse: 'కోర్సు & బ్యాచ్',
-        thTotal: 'మొత్తం ఫీజు',
-        thPaid: 'కట్టినది',
-        thDue: 'బాకీ',
-        thStatus: 'స్టేటస్',
-        thActions: 'చర్యలు',
-        admTitle: 'కొత్త విద్యార్థి అడ్మిషన్ ఫారమ్',
-        lblName: 'విద్యార్థి పూర్తి పేరు *',
-        lblPhone: 'వాట్సాప్ / మొబైల్ నంబర్ *',
-        lblCourse: 'కోర్సు *',
-        lblBatch: 'బ్యాచ్ సమయం',
-        lblTotalFee: 'మొత్తం కోర్సు ఫీజు (₹) *',
-        lblPaidNow: 'ఈరోజు కట్టిన మొత్తం (₹) *',
-        lblMode: 'చెల్లింపు విధానం',
-        btnSaveAdm: 'అడ్మిషన్ సేవ్ చేసి రసీదు పొందండి',
-        btnCancel: 'రద్దు చేయండి',
-        typTitle: 'లైవ్ టైపింగ్ స్పీడ్ టెస్ట్ (ప్రొఫైల్‌లో సేవ్ అవుతుంది)',
-        attTitle: 'రోజువారీ హాజరు & టైపింగ్ స్పీడ్ (WPM)',
-        btnMarkAll: 'అందరినీ హాజరుగా గుర్తించు',
-        thAttToday: 'ఈరోజు హాజరు',
-        thWpm: 'టైపింగ్ స్పీడ్ (WPM)',
-        thDays: 'మొత్తం హాజరు రోజులు',
-        setTitle: 'ఇన్‌స్టిట్యూట్ పేరు & పార్ట్‌నర్ వాటా సెట్టింగ్స్',
-        btnSaveSet: 'సెట్టింగ్స్ సేవ్ చేయండి',
-        modalPayTitle: 'ఫీజు చెల్లింపు నమోదు',
-        paid: 'చెల్లించారు',
-        pending: 'బాకీ ఉంది',
-        partial: 'సగం కట్టారు'
-      }
+    const VIEW_TITLES = {
+      dashboard: 'Students & Fee Ledger',
+      admission: 'New Student Admission',
+      typing: 'Live Typing Speed Test',
+      attendance: 'Attendance & Typing Speed',
+      accounts: 'Accounts, Expenses & Net Profit',
+      settings: 'Institute Settings'
     };
 
-    let currentLang = 'en';
     let currentView = 'dashboard';
     let activePayStudentId = null;
     let activeEditStudentId = null;
     let confirmDeletePending = false;
+    let lastCourseBarsHtml = '';
 
     function loadState(key, fallback) {
       try {
@@ -1726,7 +1947,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
 
     function formatINR(num) {
@@ -1737,36 +1958,29 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    // --- Language & Branding ---
-    function applyLanguage() {
-      const dict = I18N[currentLang];
-      document.getElementById('navDash').textContent = dict.navDash;
-      document.getElementById('navAdm').textContent = dict.navAdm;
-      document.getElementById('navTyp').textContent = dict.navTyp;
-      document.getElementById('navAtt').textContent = dict.navAtt;
-      document.getElementById('navAcc').textContent = dict.navAcc;
-      document.getElementById('navSet').textContent = dict.navSet;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      const titleMap = {
-        dashboard: dict.titleDash,
-        admission: dict.titleAdm,
-        typing: dict.titleTyp,
-        attendance: dict.titleAtt,
-        accounts: dict.titleAcc,
-        settings: dict.titleSet
-      };
-      document.getElementById('topPageTitle').textContent = titleMap[currentView];
-      renderDashboard();
-      renderAttendance();
-      renderAccounts();
-      populateTypingStudentSelect();
+    // Smoothly tweens a number element to a new value
+    function animateValue(id, target, format) {
+      const el = document.getElementById(id);
+      const from = Number(el.dataset.value || 0);
+      el.dataset.value = String(target);
+      if (from === target) {
+        el.textContent = format(target);
+        return;
+      }
+      const start = performance.now();
+      const duration = 700;
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = format(Math.round(from + (target - from) * eased));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     }
 
+    const asCount = (n) => String(n);
+
+    // --- Branding ---
     function applyBranding() {
       const words = (settings.name || 'IN').trim().split(/\s+/).filter(Boolean);
       const initials = words.length >= 2
@@ -1784,14 +1998,25 @@
       document.getElementById('sOwnerSplit').value = String(settings.ownerSplit || 50);
     }
 
+    // --- Navigation ---
     function switchView(view) {
       currentView = view;
+      const titleEl = document.getElementById('topPageTitle');
+      titleEl.classList.add('swap');
+      setTimeout(() => {
+        titleEl.textContent = VIEW_TITLES[view];
+        titleEl.classList.remove('swap');
+      }, 160);
+
       document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('view-' + view).classList.add('active');
+      const panel = document.getElementById('view-' + view);
+      panel.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.view === view);
       });
-      applyLanguage();
+      renderAll();
+      panel.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.getElementById('navList').addEventListener('click', (e) => {
@@ -1802,19 +2027,12 @@
     document.getElementById('quickAddBtn').addEventListener('click', () => switchView('admission'));
     document.getElementById('cancelAdmBtn').addEventListener('click', () => switchView('dashboard'));
 
-    document.getElementById('langEnBtn').addEventListener('click', () => {
-      currentLang = 'en';
-      document.getElementById('langEnBtn').classList.add('active');
-      document.getElementById('langTeBtn').classList.remove('active');
-      applyLanguage();
-    });
-
-    document.getElementById('langTeBtn').addEventListener('click', () => {
-      currentLang = 'te';
-      document.getElementById('langTeBtn').classList.add('active');
-      document.getElementById('langEnBtn').classList.remove('active');
-      applyLanguage();
-    });
+    function renderAll() {
+      renderDashboard();
+      renderAttendance();
+      renderAccounts();
+      populateTypingStudentSelect();
+    }
 
     // --- Dashboard, Analytics & Table ---
     function renderDashboard() {
@@ -1862,23 +2080,17 @@
       const ownerPct = Number(settings.ownerSplit || 50);
       const ownerProfit = Math.round(codingCollected * (ownerPct / 100));
 
-      document.getElementById('kpiTotalStudents').textContent = String(students.length);
-      document.getElementById('kpiCodingCount').textContent = `${codingCount} in Coding & AI Batch`;
-      document.getElementById('kpiCollected').textContent = formatINR(totalCollected);
-      document.getElementById('kpiPending').textContent = formatINR(totalPending);
+      animateValue('kpiTotalStudents', students.length, asCount);
+      document.getElementById('kpiCodingCount').textContent = `${codingCount} in Coding & AI batch`;
+      animateValue('kpiCollected', totalCollected, formatINR);
+      animateValue('kpiPending', totalPending, formatINR);
       document.getElementById('kpiPendingCount').textContent = `${pendingStudents} students with balance`;
-      document.getElementById('kpiOwnerProfit').textContent = formatINR(ownerProfit);
+      animateValue('kpiOwnerProfit', ownerProfit, formatINR);
       document.getElementById('kpiSplitDesc').textContent = `Owner ${ownerPct}% • Trainer ${100 - ownerPct}%`;
 
-      // Render Course Bars
+      // Course bars (only re-render when the numbers actually change, so bars don't replay on every keystroke)
       const maxCourseVal = Math.max(1, ...Object.values(courseTotals));
-      const barColors = {
-        'Web Dev + AI': '#1d4ed8',
-        'Python Basics': '#7c3aed',
-        'English Typing': '#059669',
-        'DCA & MS Office': '#d97706'
-      };
-      document.getElementById('courseBarsContainer').innerHTML = Object.entries(courseTotals).map(([course, val]) => {
+      const barsHtml = Object.entries(courseTotals).map(([course, val]) => {
         const pct = Math.round((val / maxCourseVal) * 100);
         return `
           <div class="bar-row">
@@ -1887,34 +2099,38 @@
               <span>${formatINR(val)}</span>
             </div>
             <div class="bar-track">
-              <div class="bar-fill" style="width: ${pct}%; background: ${barColors[course] || '#1d4ed8'};"></div>
+              <div class="bar-fill" style="width: ${pct}%; background: ${COURSE_COLORS[course] || '#7356b5'};"></div>
             </div>
           </div>
         `;
       }).join('');
+      if (barsHtml !== lastCourseBarsHtml) {
+        document.getElementById('courseBarsContainer').innerHTML = barsHtml;
+        lastCourseBarsHtml = barsHtml;
+      }
 
-      // Render Cash vs UPI
+      // Cash vs UPI
       const totalMode = Math.max(1, upiTotal + cashTotal);
       const upiPct = Math.round((upiTotal / totalMode) * 100);
       const cashPct = 100 - upiPct;
       document.getElementById('modeSplitContainer').innerHTML = `
         <div class="mode-pill">
           <div>
-            <strong>📱 PhonePe / UPI</strong>
-            <div style="font-size: 11px; color: var(--text-muted);">${upiPct}% of collections</div>
+            <div class="mode-pill-name">📱 PhonePe / UPI</div>
+            <div class="mode-pill-sub">${upiPct}% of collections</div>
           </div>
-          <strong style="color: var(--primary); font-size: 15px;">${formatINR(upiTotal)}</strong>
+          <div class="mode-pill-amount val-lav">${formatINR(upiTotal)}</div>
         </div>
         <div class="mode-pill">
           <div>
-            <strong>💵 Cash Counter</strong>
-            <div style="font-size: 11px; color: var(--text-muted);">${cashPct}% of collections</div>
+            <div class="mode-pill-name">💵 Cash counter</div>
+            <div class="mode-pill-sub">${cashPct}% of collections</div>
           </div>
-          <strong style="color: var(--green); font-size: 15px;">${formatINR(cashTotal)}</strong>
+          <div class="mode-pill-amount val-green">${formatINR(cashTotal)}</div>
         </div>
       `;
 
-      // Render Filtered Table
+      // Filtered table
       const filtered = students.filter(st => {
         const due = Math.max(0, st.totalFee - st.paidFee);
         const matchesQ = !q ||
@@ -1928,24 +2144,23 @@
         return matchesQ && matchesC && matchesS;
       });
 
-      const dict = I18N[currentLang];
       const tbody = document.getElementById('studentTableBody');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 28px; color: var(--text-muted);">No matching student records found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">No matching student records found.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(st => {
         const due = Math.max(0, st.totalFee - st.paidFee);
         let badgeCls = 'badge-paid';
-        let badgeTxt = dict.paid;
+        let badgeTxt = 'Paid';
         if (due > 0 && st.paidFee > 0) {
           badgeCls = 'badge-partial';
-          badgeTxt = dict.partial;
+          badgeTxt = 'Partial';
         } else if (due > 0) {
           badgeCls = 'badge-pending';
-          badgeTxt = dict.pending;
+          badgeTxt = 'Pending';
         }
 
         return `
@@ -1956,19 +2171,19 @@
             </td>
             <td>
               <span class="badge badge-course">${st.course}</span>
-              <div class="student-meta" style="margin-top:3px;">${st.batch} • ${st.wpm || 0} WPM</div>
+              <div class="student-meta" style="margin-top: 4px;">${st.batch} • ${st.wpm || 0} WPM</div>
             </td>
             <td><strong>${formatINR(st.totalFee)}</strong></td>
-            <td style="color: var(--green); font-weight: 700;">${formatINR(st.paidFee)}</td>
-            <td style="color: ${due > 0 ? 'var(--red)' : 'var(--text-muted)'}; font-weight: 700;">${formatINR(due)}</td>
+            <td class="amount-paid">${formatINR(st.paidFee)}</td>
+            <td class="amount-due" style="color: ${due > 0 ? 'var(--red)' : 'var(--ink-300)'};">${formatINR(due)}</td>
             <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
             <td>
               <div class="action-group">
                 ${due > 0 ? `<button type="button" class="btn btn-green btn-xs act-pay" data-id="${st.id}">+ Pay</button>` : ''}
-                <button type="button" class="btn btn-outline btn-xs act-receipt" data-id="${st.id}">🧾 Receipt</button>
-                <button type="button" class="btn btn-outline btn-xs act-id" data-id="${st.id}">🪪 ID</button>
-                <button type="button" class="btn btn-outline btn-xs act-cert" data-id="${st.id}">🎓 Cert</button>
-                ${due > 0 ? `<button type="button" class="btn btn-outline btn-xs act-wa" data-id="${st.id}">💬 WA</button>` : ''}
+                <button type="button" class="btn btn-outline btn-xs act-receipt" data-id="${st.id}">Receipt</button>
+                <button type="button" class="btn btn-outline btn-xs act-id" data-id="${st.id}">ID card</button>
+                <button type="button" class="btn btn-outline btn-xs act-cert" data-id="${st.id}">Certificate</button>
+                ${due > 0 ? `<button type="button" class="btn btn-outline btn-xs act-wa" data-id="${st.id}">WhatsApp</button>` : ''}
               </div>
             </td>
           </tr>
@@ -1994,7 +2209,7 @@
       else if (btn.classList.contains('act-wa')) openWaModal(st);
     });
 
-    // --- Modals Helper ---
+    // --- Modal helpers ---
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -2006,12 +2221,17 @@
         if (e.target === bg) bg.classList.remove('open');
       });
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+    });
 
-    // --- Profile Edit, Delete & Payment History ---
+    // --- Profile edit, delete & payment history ---
     function openProfileModal(st) {
       activeEditStudentId = st.id;
       confirmDeletePending = false;
-      document.getElementById('deleteStudentBtn').textContent = 'Delete Student';
+      document.getElementById('deleteStudentBtn').textContent = 'Delete student';
       document.getElementById('profModalTitle').textContent = `${st.name} (${st.id})`;
       document.getElementById('eName').value = st.name;
       document.getElementById('ePhone').value = st.phone;
@@ -2023,13 +2243,13 @@
       const historyEl = document.getElementById('profHistoryList');
       const pays = Array.isArray(st.payments) ? st.payments : [];
       if (pays.length === 0) {
-        historyEl.innerHTML = `<div class="history-row"><span>No payment installments recorded yet.</span></div>`;
+        historyEl.innerHTML = `<div class="history-row history-row-empty">No payment installments recorded yet.</div>`;
       } else {
         historyEl.innerHTML = pays.map(p => `
           <div class="history-row">
             <div>
               <strong>${formatINR(p.amount)}</strong> • ${p.mode}
-              <div style="font-size: 11px; color: var(--text-muted);">${p.date} • ${p.rcpt}</div>
+              <div class="history-date">${p.date} • ${p.rcpt}</div>
             </div>
             <span class="badge badge-paid">Received</span>
           </div>
@@ -2051,36 +2271,30 @@
 
       saveState(STORAGE_STUDENTS, students);
       closeModal('profileModal');
-      renderDashboard();
-      renderAttendance();
-      renderAccounts();
-      populateTypingStudentSelect();
-      showToast(`Updated profile for ${st.name}`);
+      renderAll();
+      showToast(`Profile updated for ${st.name}`);
     });
 
     document.getElementById('deleteStudentBtn').addEventListener('click', () => {
       const btn = document.getElementById('deleteStudentBtn');
       if (!confirmDeletePending) {
         confirmDeletePending = true;
-        btn.textContent = 'Click Again to Confirm Delete';
+        btn.textContent = 'Click again to confirm';
         return;
       }
       students = students.filter(s => s.id !== activeEditStudentId);
       saveState(STORAGE_STUDENTS, students);
       closeModal('profileModal');
-      renderDashboard();
-      renderAttendance();
-      renderAccounts();
-      populateTypingStudentSelect();
+      renderAll();
       showToast('Student record deleted.');
     });
 
-    // --- Pay Modal ---
+    // --- Pay modal ---
     function openPayModal(st) {
       activePayStudentId = st.id;
       const due = Math.max(0, st.totalFee - st.paidFee);
       document.getElementById('payStudentName').textContent = `${st.name} (${st.id})`;
-      document.getElementById('payStudentSummary').textContent = `Course: ${st.course} • Pending Due: ${formatINR(due)}`;
+      document.getElementById('payStudentSummary').textContent = `${st.course} • Pending due ${formatINR(due)}`;
       const amtInput = document.getElementById('payAmount');
       amtInput.value = String(due);
       amtInput.max = String(due);
@@ -2104,41 +2318,40 @@
 
       saveState(STORAGE_STUDENTS, students);
       closeModal('payModal');
-      renderDashboard();
-      renderAccounts();
+      renderAll();
       showToast(`Recorded ${formatINR(amt)} payment for ${st.name}`);
       openReceiptModal(st);
     });
 
-    // --- Printable Receipt, ID Card & Certificate ---
+    // --- Printable receipt, ID card & certificate ---
     function openReceiptModal(st) {
       const due = Math.max(0, st.totalFee - st.paidFee);
       const rcptNo = (st.payments && st.payments[0] && st.payments[0].rcpt)
         || ('RCPT-' + st.id.slice(-3) + '-' + st.lastPaidDate.replace(/-/g, '').slice(-4));
-      document.getElementById('printModalTitle').textContent = currentLang === 'te' ? 'ఫీజు రసీదు (Fee Receipt)' : 'Official Fee Receipt';
+      document.getElementById('printModalTitle').textContent = 'Official fee receipt';
       document.getElementById('printArea').innerHTML = `
         <div class="receipt-sheet">
           <div class="receipt-header">
             <h4>${settings.name}</h4>
             <p>${settings.location} • Ph: ${settings.phone}</p>
-            <span class="receipt-tag">Fee Receipt</span>
+            <span class="receipt-tag">Fee receipt</span>
           </div>
-          <div class="receipt-row"><span>Receipt No:</span><strong>${rcptNo}</strong></div>
-          <div class="receipt-row"><span>Date:</span><strong>${st.lastPaidDate}</strong></div>
-          <div class="receipt-row"><span>Student Name:</span><strong>${st.name}</strong></div>
-          <div class="receipt-row"><span>Roll Number:</span><strong>${st.id}</strong></div>
-          <div class="receipt-row"><span>Course &amp; Batch:</span><strong>${st.course} (${st.batch})</strong></div>
-          <div class="receipt-row"><span>Payment Mode:</span><strong>${st.lastMode}</strong></div>
+          <div class="receipt-row"><span>Receipt no.</span><strong>${rcptNo}</strong></div>
+          <div class="receipt-row"><span>Date</span><strong>${st.lastPaidDate}</strong></div>
+          <div class="receipt-row"><span>Student name</span><strong>${st.name}</strong></div>
+          <div class="receipt-row"><span>Roll number</span><strong>${st.id}</strong></div>
+          <div class="receipt-row"><span>Course &amp; batch</span><strong>${st.course} (${st.batch})</strong></div>
+          <div class="receipt-row"><span>Payment mode</span><strong>${st.lastMode}</strong></div>
 
           <div class="receipt-total-box">
-            <div class="receipt-row"><span>Total Course Fee:</span><strong>${formatINR(st.totalFee)}</strong></div>
-            <div class="receipt-row"><span>Total Paid:</span><strong style="color: var(--green);">${formatINR(st.paidFee)}</strong></div>
-            <div class="receipt-row" style="border-bottom: none;"><span>Balance Due:</span><strong style="color: ${due > 0 ? 'var(--red)' : 'var(--green)'};">${formatINR(due)}</strong></div>
+            <div class="receipt-row"><span>Total course fee</span><strong>${formatINR(st.totalFee)}</strong></div>
+            <div class="receipt-row"><span>Total paid</span><strong class="val-green">${formatINR(st.paidFee)}</strong></div>
+            <div class="receipt-row" style="border-bottom: none;"><span>Balance due</span><strong style="color: ${due > 0 ? 'var(--red)' : 'var(--green)'};">${formatINR(due)}</strong></div>
           </div>
 
           <div class="receipt-sign">
-            <span>Student Sign</span>
-            <span>Authorized Signatory</span>
+            <span>Student signature</span>
+            <span>Authorized signatory</span>
           </div>
         </div>
       `;
@@ -2147,7 +2360,7 @@
 
     function openIdCardModal(st) {
       const initials = st.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('printModalTitle').textContent = 'Student ID Card';
+      document.getElementById('printModalTitle').textContent = 'Student ID card';
       document.getElementById('printArea').innerHTML = `
         <div class="id-card-box">
           <div class="id-card-top">
@@ -2156,34 +2369,34 @@
           </div>
           <div class="id-card-body">
             <div class="id-avatar">${initials}</div>
-            <div style="font-size: 16px; font-weight: 800;">${st.name}</div>
-            <div style="font-size: 12px; color: var(--primary); font-weight: 700;">${st.course}</div>
+            <div style="font-size: 17px; font-weight: 700;">${st.name}</div>
+            <div style="font-size: 13px; color: var(--lav-600); font-weight: 600;">${st.course}</div>
             <div class="id-card-details">
-              <div><strong>Roll No:</strong> ${st.id}</div>
+              <div><strong>Roll no.:</strong> ${st.id}</div>
               <div><strong>Batch:</strong> ${st.batch}</div>
               <div><strong>Phone:</strong> ${st.phone}</div>
-              <div><strong>Typing Speed:</strong> ${st.wpm || 0} WPM</div>
+              <div><strong>Typing speed:</strong> ${st.wpm || 0} WPM</div>
             </div>
           </div>
-          <div class="id-card-foot">Institute Helpline: ${settings.phone}</div>
+          <div class="id-card-foot">Institute helpline: ${settings.phone}</div>
         </div>
       `;
       openModal('printModal');
     }
 
     function openCertModal(st) {
-      const grade = (st.wpm || 0) >= 45 ? 'A+ (Distinction)' : (st.wpm || 0) >= 30 ? 'A (First Class)' : 'B+ (Pass)';
+      const grade = (st.wpm || 0) >= 45 ? 'A+ (Distinction)' : (st.wpm || 0) >= 30 ? 'A (First class)' : 'B+ (Pass)';
       const certId = 'CERT-' + st.id;
-      document.getElementById('printModalTitle').textContent = 'Course Completion Certificate';
+      document.getElementById('printModalTitle').textContent = 'Course completion certificate';
       document.getElementById('printArea').innerHTML = `
         <div class="cert-sheet">
           <div class="cert-org">${settings.name}</div>
           <div class="cert-loc">${settings.location} • Ph: ${settings.phone}</div>
           <div class="cert-title">Certificate of Completion</div>
-          <div style="font-size: 12px; color: var(--text-muted);">This is to certify that</div>
+          <div class="cert-intro">This is to certify that</div>
           <div class="cert-student">${st.name}</div>
           <div class="cert-body">
-            bearing Roll No. <strong>${st.id}</strong> has successfully completed practical training in
+            bearing roll no. <strong>${st.id}</strong> has successfully completed practical training in
             <strong>${st.course}</strong> with satisfactory attendance and project performance.
           </div>
           <div class="cert-meta-row">
@@ -2193,8 +2406,8 @@
           </div>
           <div class="cert-footer">
             <span>Issued: ${todayISO()}</span>
-            <span>Course Instructor</span>
-            <span>Institute Director</span>
+            <span>Course instructor</span>
+            <span>Institute director</span>
           </div>
         </div>
       `;
@@ -2203,13 +2416,11 @@
 
     document.getElementById('doPrintBtn').addEventListener('click', () => window.print());
 
-    // --- WhatsApp Reminder ---
+    // --- WhatsApp reminder ---
     function openWaModal(st) {
       const due = Math.max(0, st.totalFee - st.paidFee);
       const cleanPhone = st.phone.replace(/\D/g, '').slice(-10);
-      const msg = currentLang === 'te'
-        ? `నమస్కారం ${st.name}, ${settings.name} నుండి. మీ ${st.course} కోర్సు బాకీ ఫీజు ₹${due} ఉంది. దయచేసి త్వరగా చెల్లించి రసీదు తీసుకోగలరు. ధన్యవాదాలు.`
-        : `Hello ${st.name}, this is a gentle reminder from ${settings.name}. Your pending fee balance for ${st.course} is ₹${due}. Please clear the due at the institute desk. Thank you!`;
+      const msg = `Hello ${st.name}, this is a gentle reminder from ${settings.name}. Your pending fee balance for ${st.course} is ₹${due}. Please clear the due at the institute desk. Thank you!`;
 
       document.getElementById('waTargetName').textContent = `${st.name} (+91 ${cleanPhone})`;
       const box = document.getElementById('waMsgBox');
@@ -2226,17 +2437,20 @@
 
     document.getElementById('copyWaBtn').addEventListener('click', () => {
       const box = document.getElementById('waMsgBox');
-      box.select();
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value);
-        else document.execCommand('copy');
-      } catch (_) {
+      const text = box.value;
+      const fallbackCopy = () => {
+        box.select();
         document.execCommand('copy');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
       showToast('WhatsApp reminder copied!');
     });
 
-    // --- New Admission Form ---
+    // --- New admission ---
     document.getElementById('fCourse').addEventListener('change', (e) => {
       const fee = COURSE_DEFAULT_FEES[e.target.value] || 2000;
       document.getElementById('fTotalFee').value = String(fee);
@@ -2254,7 +2468,7 @@
       const mode = document.getElementById('fMode').value;
 
       if (!name || phone.length < 10) {
-        showToast('Please enter student name and valid 10-digit mobile number.');
+        showToast('Please enter the student name and a valid 10-digit mobile number.');
         return;
       }
 
@@ -2283,11 +2497,11 @@
       document.getElementById('fTotalFee').value = '2000';
       document.getElementById('fPaidNow').value = '1000';
       switchView('dashboard');
-      showToast(`Admitted ${name} (${id})!`);
+      showToast(`Admitted ${name} (${id})`);
       openReceiptModal(newStudent);
     });
 
-    // --- Integrated Live Typing Speed Test ---
+    // --- Live typing speed test ---
     let tPassageIdx = 0;
     let tDuration = 30;
     let tLeft = 30;
@@ -2391,30 +2605,28 @@
       const st = students.find(s => s.id === selId);
       if (!st) return;
       if (tLastWpm <= 0) {
-        showToast('Type at least a few words first to record WPM!');
+        showToast('Type at least a few words first to record WPM.');
         return;
       }
       st.wpm = tLastWpm;
       saveState(STORAGE_STUDENTS, students);
-      populateTypingStudentSelect();
-      renderDashboard();
-      renderAttendance();
-      showToast(`Saved ${tLastWpm} WPM to ${st.name}'s profile!`);
+      renderAll();
+      showToast(`Saved ${tLastWpm} WPM to ${st.name}'s profile`);
     });
 
-    // --- Attendance & WPM Log ---
+    // --- Attendance & WPM ---
     function renderAttendance() {
-      document.getElementById('attDateLabel').textContent = `Register Date: ${todayISO()}`;
+      document.getElementById('attDateLabel').textContent = `Register for ${todayISO()}`;
       const tbody = document.getElementById('attendanceTableBody');
       tbody.innerHTML = students.map(st => `
         <tr>
           <td>
-            <span style="font-weight: 700;">${st.name}</span>
+            <span style="font-weight: 600;">${st.name}</span>
             <div class="student-meta">${st.id}</div>
           </td>
           <td>
             <span class="badge badge-course">${st.course}</span>
-            <div class="student-meta">${st.batch}</div>
+            <div class="student-meta" style="margin-top: 4px;">${st.batch}</div>
           </td>
           <td>
             <button type="button" class="att-btn ${st.presentToday ? 'present' : 'absent'} toggle-att" data-id="${st.id}">
@@ -2423,7 +2635,7 @@
           </td>
           <td>
             <input type="number" class="wpm-mini-input edit-wpm" data-id="${st.id}" value="${st.wpm || 0}" min="0" max="150" aria-label="WPM for ${st.name}" />
-            <span style="font-size: 11.5px; color: var(--text-muted); margin-left: 4px;">WPM</span>
+            <span class="wpm-unit">WPM</span>
           </td>
           <td><strong>${st.presentDays} days</strong></td>
         </tr>
@@ -2461,10 +2673,10 @@
       });
       saveState(STORAGE_STUDENTS, students);
       renderAttendance();
-      showToast('All students marked Present for today!');
+      showToast('All students marked present for today');
     });
 
-    // --- Accounts, Expenses & Net Profit ---
+    // --- Accounts, expenses & net profit ---
     function renderAccounts() {
       let gross = 0;
       let codingCollected = 0;
@@ -2480,25 +2692,25 @@
       const totalExp = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       const netProfit = gross - trainerShare - totalExp;
 
-      document.getElementById('accGross').textContent = formatINR(gross);
-      document.getElementById('accTrainer').textContent = formatINR(trainerShare);
+      animateValue('accGross', gross, formatINR);
+      animateValue('accTrainer', trainerShare, formatINR);
       document.getElementById('accTrainerSub').textContent = `${trainerPct}% of ${formatINR(codingCollected)} coding fees`;
-      document.getElementById('accExpenses').textContent = formatINR(totalExp);
-      document.getElementById('accNetProfit').textContent = formatINR(netProfit);
+      animateValue('accExpenses', totalExp, formatINR);
+      animateValue('accNetProfit', netProfit, formatINR);
 
       const expList = document.getElementById('expenseList');
       if (expenses.length === 0) {
-        expList.innerHTML = `<div class="history-row"><span>No expenses logged yet.</span></div>`;
+        expList.innerHTML = `<div class="history-row history-row-empty">No expenses logged yet.</div>`;
       } else {
         expList.innerHTML = expenses.map(ex => `
           <div class="history-row">
             <div>
               <strong>${ex.title}</strong>
-              <div style="font-size: 11px; color: var(--text-muted);">${ex.date}</div>
+              <div class="history-date">${ex.date}</div>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <strong style="color: var(--red);">-${formatINR(ex.amount)}</strong>
-              <button type="button" class="btn btn-outline btn-xs del-exp" data-id="${ex.id}">✕</button>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <strong class="val-red">-${formatINR(ex.amount)}</strong>
+              <button type="button" class="btn btn-outline btn-xs del-exp" data-id="${ex.id}" aria-label="Remove expense">✕</button>
             </div>
           </div>
         `).join('');
@@ -2526,7 +2738,7 @@
       showToast('Expense removed.');
     });
 
-    // --- Settings & CSV Export ---
+    // --- Settings & CSV export ---
     document.getElementById('settingsForm').addEventListener('submit', (e) => {
       e.preventDefault();
       settings.name = document.getElementById('sInstName').value.trim() || DEFAULT_SETTINGS.name;
@@ -2535,9 +2747,8 @@
       settings.ownerSplit = Number(document.getElementById('sOwnerSplit').value) || 50;
       saveState(STORAGE_SETTINGS, settings);
       applyBranding();
-      renderDashboard();
-      renderAccounts();
-      showToast('Institute branding & split settings saved!');
+      renderAll();
+      showToast('Institute settings saved');
     });
 
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
@@ -2548,11 +2759,8 @@
       saveState(STORAGE_STUDENTS, students);
       saveState(STORAGE_EXPENSES, expenses);
       applyBranding();
-      renderDashboard();
-      renderAttendance();
-      renderAccounts();
-      populateTypingStudentSelect();
-      showToast('Demo data reset to defaults.');
+      renderAll();
+      showToast('Sample data restored');
     });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
@@ -2580,12 +2788,12 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Excel-ready CSV exported!');
+      showToast('CSV exported');
     });
 
     // --- Init ---
     applyBranding();
-    applyLanguage();
+    renderAll();
     resetTypingModule();
   </script>
 </body>
